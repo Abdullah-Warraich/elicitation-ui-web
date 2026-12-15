@@ -1,0 +1,39 @@
+<!--Header Section-->
+<div class="toolbar">
+    <button mat-raised-button color="primary" (click)="clickPreviousPage()">
+        <mat-icon>arrow_back</mat-icon>
+        {{ currentTask?.language === Language.GERMAN ? "Vorherige" : "Previous" }}
+    </button>
+
+    <button mat-raised-button color="primary" (click)="clickResetPage()">
+        <mat-icon>refresh</mat-icon>
+        {{ currentTask?.language === Language.GERMAN ? "Zurücksetzen" : "Reset" }}
+    </button>
+
+    <!-- Save the current sketch and draw another one for the same task -->
+    <button mat-flat-button color="accent" (click)="clickSaveAndDrawAnother()">
+        <mat-icon>library_add</mat-icon>
+        {{ currentTask?.language === Language.GERMAN ? "Speichern & weiter zeichnen" : "Save & draw another" }}
+        <span *ngIf="savedSketches > 0"> ({{ savedSketches }})</span>
+    </button>
+
+    <!-- <button mat-raised-button color="primary" (click)="clickResetAllSheets()">
+        <mat-icon>clear_all</mat-icon>
+        {{ currentTask?.language === Language.GERMAN ? "Alle zurücksetzen" : "Reset All Sheets" }}
+    </button> -->
+
+    <button mat-raised-button color="primary" (click)="clickNextPage()">
+        <mat-icon>arrow_forward</mat-icon>
+        {{ currentTask?.language === Language.GERMAN ? "Nächste Seite" : "Next Page" }}
+    </button>
+
+    <button mat-raised-button color="warn" (click)="clickSkipTask()">
+        <mat-icon>skip_next</mat-icon>
+        {{ currentTask?.language === Language.GERMAN ? "Überspringen" : "Skip" }}
+    </button>
+
+    <button mat-mini-fab color="warn" class="exit-button" aria-label="Exit Study" (click)="clickExitStudy()">
+        <mat-icon>exit_to_app</mat-icon>
+    </button>
+</div>
+<app-sketch />

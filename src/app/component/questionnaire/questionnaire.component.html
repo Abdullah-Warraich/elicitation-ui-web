@@ -1,0 +1,106 @@
+<!--Header Section-->
+<div class="header-bar">
+    <div class="header-top">
+        <img src="./assets/ui_logo.png" class="header-logo" />
+
+        <h2 class="header-title" *ngIf="currentTask?.language === Language.GERMAN">
+            Zwischenfragebogen: {{ currentTask?.title }}
+        </h2>
+        <h2 class="header-title" *ngIf="currentTask?.language === Language.ENGLISH">
+            Questionnaire: {{ currentTask?.title }}
+        </h2>
+
+        <button mat-fab color="warn" aria-label="Exit study" (click)="clickExitStudy()">
+            <mat-icon>exit_to_app</mat-icon>
+        </button>
+    </div>
+
+    <div class="header-actions">
+        <button mat-raised-button color="primary" (click)="clickPreviousPage()">
+            {{ currentTask?.language === Language.GERMAN ? "Vorherige Seite" : "Previous Page" }}
+        </button>
+        <button mat-raised-button color="primary" (click)="clickNextPage()">
+            {{ currentTask?.language === Language.GERMAN ? "Nächste Seite" : "Next Page" }}
+        </button>
+    </div>
+</div>
+<!--Questionnaire-->
+<div style="background-color: aliceblue">
+    <form>
+        <mat-grid-list cols="1" rowHeight="20:1">
+            <mat-grid-tile *ngIf="currentTask?.language === Language.GERMAN">
+                <label>{{ question1_GERMAN }}</label>
+            </mat-grid-tile>
+            <mat-grid-tile *ngIf="currentTask?.language === Language.GERMAN">
+                <input type="radio" [(ngModel)]="formQuestion1" name="formQuestion1" value="Sehr einfach" id="g11" />
+                <label for="g11">Sehr einfach</label>
+                <input type="radio" [(ngModel)]="formQuestion1" name="formQuestion1" value="Einfach" id="g12" />
+                <label for="g12">Einfach</label>
+                <input type="radio" [(ngModel)]="formQuestion1" name="formQuestion1" value="Neutral" id="g13" />
+                <label for="g13">Neutral</label>
+                <input type="radio" [(ngModel)]="formQuestion1" name="formQuestion1" value="Schwer" id="g14" />
+                <label for="g14">Schwer</label>
+                <input type="radio" [(ngModel)]="formQuestion1" name="formQuestion1" value="Sehr Schwer" id="g15" />
+                <label for="g15">Sehr schwer</label>
+            </mat-grid-tile>
+            <mat-grid-tile *ngIf="currentTask?.language === Language.ENGLISH">
+                <label>{{ question1_ENGLISH }}</label>
+            </mat-grid-tile>
+            <mat-grid-tile *ngIf="currentTask?.language === Language.ENGLISH">
+                <input type="radio" [(ngModel)]="formQuestion1" name="formQuestion1" value="very easy" id="e11" />
+                <label for="e11">very easy</label>
+                <input type="radio" [(ngModel)]="formQuestion1" name="formQuestion1" value="easy" id="e12" />
+                <label for="e12">easy</label>
+                <input type="radio" [(ngModel)]="formQuestion1" name="formQuestion1" value="neutral" id="e13" />
+                <label for="e13">neutral</label>
+                <input type="radio" [(ngModel)]="formQuestion1" name="formQuestion1" value="difficult" id="e14" />
+                <label for="e14">difficult</label>
+                <input type="radio" [(ngModel)]="formQuestion1" name="formQuestion1" value="very difficult" id="e15" />
+                <label for="e15">very difficult</label>
+            </mat-grid-tile>
+
+            <mat-grid-tile *ngIf="currentTask?.language === Language.GERMAN">
+                <label>{{ question2_GERMAN }}</label>
+            </mat-grid-tile>
+            <mat-grid-tile *ngIf="currentTask?.language === Language.GERMAN">
+                <input type="radio" [(ngModel)]="formQuestion2" name="formQuestion2" value="Sehr zufrieden" id="g21" />
+                <label for="g21">Sehr zufrieden</label>
+                <input type="radio" [(ngModel)]="formQuestion2" name="formQuestion2" value="Zufrieden" id="g22" />
+                <label for="g22">Zufrieden</label>
+                <input type="radio" [(ngModel)]="formQuestion2" name="formQuestion2" value="Neutral" id="g23" />
+                <label for="g23">Neutral</label>
+                <input type="radio" [(ngModel)]="formQuestion2" name="formQuestion2" value="Unzufrieden" id="g24" />
+                <label for="g24">Unzufrieden</label>
+                <input
+                    type="radio"
+                    [(ngModel)]="formQuestion2"
+                    name="formQuestion2"
+                    value="Sehr unzufrieden"
+                    id="g25"
+                />
+                <label for="g25">Sehr unzufrieden</label>
+            </mat-grid-tile>
+            <mat-grid-tile *ngIf="currentTask?.language === Language.ENGLISH">
+                <label>{{ question2_ENGLISH }}</label>
+            </mat-grid-tile>
+            <mat-grid-tile *ngIf="currentTask?.language === Language.ENGLISH">
+                <input type="radio" [(ngModel)]="formQuestion2" name="formQuestion2" value="very satisfied" id="e21" />
+                <label for="e21">very satisfied</label>
+                <input type="radio" [(ngModel)]="formQuestion2" name="formQuestion2" value="satisfied" id="e22" />
+                <label for="e22">satisfied</label>
+                <input type="radio" [(ngModel)]="formQuestion2" name="formQuestion2" value="neutral" id="e23" />
+                <label for="e23">neutral</label>
+                <input type="radio" [(ngModel)]="formQuestion2" name="formQuestion2" value="unsatisfied" id="e24" />
+                <label for="e24">unsatisfied</label>
+                <input
+                    type="radio"
+                    [(ngModel)]="formQuestion2"
+                    name="formQuestion2"
+                    value="very unsatisfied"
+                    id="e25"
+                />
+                <label for="e25">very unsatisfied</label>
+            </mat-grid-tile>
+        </mat-grid-list>
+    </form>
+</div>

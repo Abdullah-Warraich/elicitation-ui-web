@@ -1,0 +1,26 @@
+<div class="task-page">
+    <div class="practice-banner" *ngIf="isPractice">{{ practiceBannerText }}</div>
+    <!-- Task Description -->
+    <p class="task-description">{{ currentTask?.description }}</p>
+
+    <!-- Sketching Section -->
+    <div class="sketch-area">
+        <img
+            #backgroundImage
+            class="background-image"
+            [src]="currentBackgroundImage"
+            (load)="onImageLoad()"
+        />
+        <canvas
+            #drawingCanvas
+            class="drawing-canvas"
+            (touchstart)="onTouchStart($event)"
+            (touchmove)="onTouchMove($event)"
+            (touchend)="onTouchEnd($event)"
+            (mousedown)="onMouseDown($event)"
+            (mousemove)="onMouseMove($event)"
+            (mouseup)="onMouseUp()"
+            (mouseleave)="onMouseUp()"
+        ></canvas>
+    </div>
+</div>

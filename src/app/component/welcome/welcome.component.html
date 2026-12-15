@@ -1,0 +1,283 @@
+<!-- Header -->
+<header class="header">
+    <img src="./assets/ui_logo.png" class="logo" alt="University logo" />
+
+    <div class="header-title">
+        <h1 *ngIf="chosenLanguage === Language.GERMAN">Einwilligung zur Teilnahme an einer Elicitation-Studie</h1>
+        <h1 *ngIf="chosenLanguage === Language.ENGLISH">Elicitation of Sketched Spreadsheet Formulas</h1>
+    </div>
+
+    <div class="actions">
+        <button mat-stroked-button color="primary" (click)="clickChangeLanguage()">
+            {{ chosenLanguage === Language.GERMAN ? "Switch to English" : "Switch to German" }}
+        </button>
+        <button mat-raised-button color="primary" (click)="clickNextPage()">
+            {{ chosenLanguage === Language.GERMAN ? "Nächste Seite" : "Next Page" }}
+        </button>
+    </div>
+</header>
+
+<!-- ENGLISH -->
+<main class="content" *ngIf="chosenLanguage === Language.ENGLISH">
+    <p class="intro">
+        Please read the following information carefully and sign this form if you would like to participate in this
+        experiment. You can request a copy of the form if you wish.
+    </p>
+
+    <!-- At a glance -->
+    <section class="facts facts-3" aria-label="At a glance">
+        <div class="fact fact-blue">
+            <div class="fact-value">≈ 30 min</div>
+            <div class="fact-label">Duration of the experiment</div>
+        </div>
+        <div class="fact fact-purple">
+            <div class="fact-value">Finger or pen</div>
+            <div class="fact-label">You sketch your answers on a touchscreen</div>
+        </div>
+        <div class="fact fact-orange">
+            <div class="fact-value">Screen + audio</div>
+            <div class="fact-label">are recorded; feel free to talk about your thoughts</div>
+        </div>
+        <div class="fact fact-teal">
+            <div class="fact-value">No wrong answers</div>
+            <div class="fact-label">We are interested in your own ideas, not in testing your skills</div>
+        </div>
+        <div class="fact fact-green">
+            <div class="fact-value">Anonymous</div>
+            <div class="fact-label">Data is linked to a neutral ID, not to your name</div>
+        </div>
+        <div class="fact fact-red">
+            <div class="fact-value">Voluntary</div>
+            <div class="fact-label">You can withdraw at any time, without giving a reason</div>
+        </div>
+    </section>
+
+    <section class="block">
+        <h2>Purpose of the Research</h2>
+        <p>
+            This research project aims to investigate how users would create, modify and navigate programs using touch
+            gestures and sketches instead of traditional input methods such as the mouse and keyboard. Specifically,
+            this study focuses on understanding which gestures, sketches and visual commands people find natural for
+            working with programs shown as flowcharts. The findings may contribute to the design of novel interaction
+            techniques for visual programming environments, making it more intuitive and efficient to build and
+            understand programs.
+        </p>
+    </section>
+
+        <section class="block">
+        <h2>Implementation of the Experiment</h2>
+        <p>
+            You will receive <strong>a tablet with a touchscreen and a digital pen</strong>. The researcher will show
+            you several screenshots of flowcharts representing simple programs and ask you how you would perform a
+            series of operations, for example adding a step, changing a condition, repeating a section, or removing a
+            connection. Please <strong>use your finger [or the pen] to draw or perform your commands on the screen</strong>,
+            and feel free to talk about your thoughts as you do so. <strong>There are no right or wrong answers.</strong>
+            We are interested in your own ideas, not in testing your skills.
+        </p>
+        <p>
+            For every task, we <strong>encourage you to give several different solutions</strong>. Your first idea may
+            be shaped by devices and tools you already know, and exploring alternatives helps us reduce this bias.
+            You can use these buttons at the top of the screen:
+        </p>
+        <ul>
+            <li><strong>Save &amp; draw another:</strong> saves your current solution and lets you draw a new one for the same task.</li>
+            <li><strong>Reset:</strong> clears your current drawing so that you can start it again.</li>
+            <li><strong>Skip:</strong> moves on without answering if you cannot or do not want to solve a task.</li>
+        </ul>
+        <p>
+            After each task, you will be able to give feedback on how difficult you found it and how satisfied you are
+            with your solutions. The experiment will take <strong>about [30] minutes</strong>. Afterwards, the
+            researcher will ask some demographic questions about yourself and your programming experience.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>Collected Data and Confidentiality</h2>
+        <p>In this study, we will collect the following data:</p>
+        <ul>
+            <li>A screen recording and the touch and pen input you perform on the screen</li>
+            <li>An audio recording of your comments and conversations during the experiment</li>
+            <li>Feedback and demographic data</li>
+        </ul>
+        <p>
+            The screen recording and touch input will be the primary source for analyzing how different participants
+            express programming commands through gestures and sketches. The audio recording will be used as a
+            supplementary source for understanding your reasons for your choices. The feedback data will provide
+            context on your experience. The demographic data will be used to describe the participant group and to
+            avoid sampling bias.
+        </p>
+        <p>
+            All data collected during the experiment will be <strong>anonymized</strong> (associated with a neutral
+            identification number instead of your name or affiliation), so it is not traceable to you or your
+            organization. Parts of the anonymized data (excluding audio) may be published in individual or aggregate
+            form. Data will be stored on locally in zip and deleted after the research is done.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>Refusal or Withdrawal</h2>
+        <p>
+            You have the right to <strong>refuse to participate</strong> in this study or to
+            <strong>withdraw your participation at any time</strong> without giving a reason, and without incurring any
+            negative consequences. Data collected before your withdrawal may be used with your consent. Once the
+            research is complete, you may not forbid the use of data or demand that it be destroyed.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>Incentives</h2>
+        <p>There are no rewards, payments, prizes or other incentives for participation.</p>
+    </section>
+
+    <section class="block">
+        <h2>Contact Information</h2>
+        <p>
+            The principal investigators for this research project is Dr. Marc Hesenius, Professor of Engineering
+            Interactive Applications at the Institute of Computer Science at the University of Hildesheim, Germany
+            (hesenius&#64;uni-hildesheim.de).
+        </p>
+        <p>
+            If you have any questions about the experiment or your participation, please feel free to ask the
+            researchers at any time before, during or after the experiment.
+        </p>
+    </section>
+</main>
+<!-- /ENGLISH -->
+
+<!-- GERMAN -->
+<main class="content" *ngIf="chosenLanguage === Language.GERMAN">
+    <p class="intro">
+        Bitte lesen Sie die folgenden Informationen sorgfältig durch und unterschreiben Sie dieses Formular, wenn Sie an
+        diesem Experiment teilnehmen möchten. Auf Wunsch können Sie eine Kopie des Formulars anfordern.
+    </p>
+
+    <!-- Auf einen Blick -->
+    <section class="facts facts-3" aria-label="Auf einen Blick">
+        <div class="fact fact-blue">
+            <div class="fact-value">≈ 30 Min.</div>
+            <div class="fact-label">Dauer des Experiments</div>
+        </div>
+        <div class="fact fact-purple">
+            <div class="fact-value">Finger oder Stift</div>
+            <div class="fact-label">Sie skizzieren Ihre Antworten auf einem Touchscreen</div>
+        </div>
+        <div class="fact fact-orange">
+            <div class="fact-value">Bildschirm + Audio</div>
+            <div class="fact-label">werden aufgezeichnet; sprechen Sie gerne über Ihre Gedanken</div>
+        </div>
+        <div class="fact fact-teal">
+            <div class="fact-value">Keine falschen Antworten</div>
+            <div class="fact-label">Uns interessieren Ihre eigenen Ideen, nicht Ihre Fähigkeiten</div>
+        </div>
+        <div class="fact fact-green">
+            <div class="fact-value">Anonym</div>
+            <div class="fact-label">Die Daten werden einer neutralen ID zugeordnet, nicht Ihrem Namen</div>
+        </div>
+        <div class="fact fact-red">
+            <div class="fact-value">Freiwillig</div>
+            <div class="fact-label">Sie können jederzeit ohne Angabe von Gründen zurücktreten</div>
+        </div>
+    </section>
+
+    <section class="block">
+        <h2>Zweck der Untersuchung</h2>
+        <p>
+            Dieses Forschungsprojekt untersucht, wie Nutzerinnen und Nutzer Programme mithilfe von Touch-Gesten und
+            Skizzen statt mit herkömmlichen Eingabemethoden wie Maus und Tastatur erstellen, verändern und navigieren
+            würden. Insbesondere geht es darum zu verstehen, welche Gesten, Skizzen und visuellen Befehle Menschen für
+            die Arbeit mit Programmen, die als Flussdiagramme dargestellt sind, als natürlich empfinden. Die Ergebnisse
+            können zur Gestaltung neuartiger Interaktionstechniken für visuelle Programmierumgebungen beitragen und es
+            intuitiver und effizienter machen, Programme zu erstellen und zu verstehen.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>Durchführung des Experiments</h2>
+        <p>
+            Sie erhalten <strong>ein Tablet mit Touchscreen und einem digitalen Stift</strong>. Die Versuchsleitung zeigt
+            Ihnen mehrere Screenshots von Flussdiagrammen, die einfache Programme darstellen, und fragt Sie, wie Sie
+            eine Reihe von Operationen durchführen würden, zum Beispiel einen Schritt hinzufügen, eine Bedingung ändern,
+            einen Abschnitt wiederholen oder eine Verbindung entfernen. Bitte
+            <strong>verwenden Sie Ihren Finger [oder den Stift], um Ihre Befehle auf dem Bildschirm zu zeichnen oder
+            auszuführen</strong>, und sprechen Sie gerne über Ihre Gedanken, während Sie das tun.
+            <strong>Es gibt keine richtigen oder falschen Antworten.</strong> Uns interessieren Ihre eigenen Ideen, nicht
+            ein Test Ihrer Fähigkeiten.
+        </p>
+        <p>
+            Wir <strong>ermutigen Sie, für jede Aufgabe mehrere verschiedene Lösungen anzugeben</strong>. Ihre erste Idee
+            ist möglicherweise von Geräten und Werkzeugen geprägt, die Sie bereits kennen; das Ausprobieren von
+            Alternativen hilft uns, diese Voreingenommenheit zu verringern. Sie können dafür die folgenden Schaltflächen
+            am oberen Bildschirmrand verwenden:
+        </p>
+        <ul>
+            <li><strong>Speichern &amp; weiter zeichnen:</strong> speichert Ihre aktuelle Lösung und ermöglicht es Ihnen, für dieselbe Aufgabe eine neue zu zeichnen.</li>
+            <li><strong>Zurücksetzen:</strong> löscht Ihre aktuelle Zeichnung, sodass Sie neu beginnen können.</li>
+            <li><strong>Überspringen:</strong> geht weiter, ohne zu antworten, wenn Sie eine Aufgabe nicht lösen können oder möchten.</li>
+        </ul>
+        <p>
+            Nach jeder Aufgabe können Sie eine Rückmeldung dazu geben, wie schwierig Sie sie fanden und wie zufrieden
+            Sie mit Ihren Lösungen sind. Das Experiment dauert <strong>etwa [30] Minuten</strong>. Anschließend stellt Ihnen
+            die Versuchsleitung einige demografische Fragen zu Ihrer Person und Ihrer Programmiererfahrung.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>Erhobene Daten und Vertraulichkeit</h2>
+        <p>In dieser Studie erheben wir die folgenden Daten:</p>
+        <ul>
+            <li>Eine Bildschirmaufzeichnung sowie die Touch- und Stifteingaben, die Sie auf dem Bildschirm vornehmen</li>
+            <li>Eine Audioaufzeichnung Ihrer Kommentare und Gespräche während des Experiments</li>
+            <li>Rückmeldungen und demografische Daten</li>
+        </ul>
+        <p>
+            Die Bildschirmaufzeichnung und die Touch-Eingaben sind die wichtigste Grundlage für die Analyse, wie
+            verschiedene Teilnehmende Programmierbefehle durch Gesten und Skizzen ausdrücken. Die Audioaufzeichnung dient
+            als ergänzende Quelle, um die Gründe für Ihre Entscheidungen zu verstehen. Die Rückmeldungen liefern Kontext
+            zu Ihren Erfahrungen. Die demografischen Daten werden verwendet, um die Gruppe der Teilnehmenden zu
+            beschreiben und Verzerrungen bei der Stichprobe zu vermeiden.
+        </p>
+        <p>
+            Alle während des Experiments erhobenen Daten werden <strong>anonymisiert</strong> (einer neutralen
+            Identifikationsnummer statt Ihrem Namen oder Ihrer Organisation zugeordnet), sodass sie nicht auf Sie oder
+            Ihre Organisation zurückgeführt werden können. Teile der anonymisierten Daten (ausgenommen Audio) können in
+            einzelner oder aggregierter Form veröffentlicht werden. Die Daten werden lokal in einer ZIP-Datei gespeichert
+            und nach Abschluss der Forschungsarbeit gelöscht.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>Ablehnung oder Rücktritt</h2>
+        <p>
+            Sie haben das Recht, die <strong>Teilnahme an dieser Studie abzulehnen</strong> oder Ihre Teilnahme
+            <strong>jederzeit zu beenden</strong>, ohne Angabe von Gründen und ohne negative Folgen. Daten, die vor Ihrem
+            Rücktritt erhoben wurden, dürfen mit Ihrer Einwilligung verwendet werden. Nach Abschluss der Forschungsarbeit
+            können Sie die Nutzung der Daten nicht mehr untersagen und auch nicht verlangen, dass sie vernichtet werden.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>Vergütung</h2>
+        <p>Für die Teilnahme gibt es keine Belohnungen, Zahlungen, Preise oder sonstigen Anreize.</p>
+    </section>
+
+    <section class="block">
+        <h2>Kontaktinformationen</h2>
+        <p>
+            Der Hauptverantwortliche für dieses Forschungsprojekt ist Dr. Marc Hesenius, Professor für Engineering
+            Interaktiver Anwendungen am Institut für Informatik der Universität Hildesheim, Deutschland
+            (hesenius&#64;uni-hildesheim.de).
+        </p>
+        <p>
+            Wenn Sie Fragen zum Experiment oder zu Ihrer Teilnahme haben, wenden Sie sich bitte jederzeit vor, während
+            oder nach dem Experiment an die Versuchsleitung.
+        </p>
+    </section>
+</main>
+<!-- /GERMAN -->
+
+<!-- Button at the end, so nobody has to scroll back up -->
+<div class="cta">
+    <button mat-raised-button color="primary" class="cta-button" (click)="clickNextPage()">
+        {{ chosenLanguage === Language.GERMAN ? "Nächste Seite" : "Next Page" }}
+    </button>
+</div>

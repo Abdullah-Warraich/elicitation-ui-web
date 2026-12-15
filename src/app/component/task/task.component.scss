@@ -1,0 +1,28 @@
+/* Top bar: one compact row, stays visible while scrolling, and pushes the page down instead of covering it */
+.toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    flex-wrap: wrap; /* only wraps on very narrow screens */
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background-color: lightblue;
+}
+
+.toolbar button {
+    min-width: 0;
+    padding: 0 12px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.toolbar mat-icon {
+    margin-right: 4px;
+}
+
+.toolbar .exit-button {
+    padding: 0;
+}

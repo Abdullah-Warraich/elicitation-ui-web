@@ -1,0 +1,222 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    background: #f3f6fb;
+}
+
+/* ---------- Header ---------- */
+.header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 2rem;
+    background: #ffffff;
+    border-bottom: 4px solid #1e63b6;
+    box-shadow: 0 2px 8px rgba(20, 54, 93, 0.08);
+}
+
+.logo {
+    height: 100px; /* make the logo bigger or smaller here */
+    width: auto;
+    max-width: 100%;
+}
+
+.header-title h1 {
+    margin: 0;
+    text-align: center;
+    font-size: 1.7rem;
+    line-height: 1.25;
+    color: #14365d;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: stretch;
+}
+
+/* ---------- Content ---------- */
+.content {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 0;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #1f2937;
+}
+
+.intro {
+    margin: 0;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.1rem;
+    background: #fff8e1;
+    border-left: 5px solid #f5a623;
+    border-radius: 8px;
+}
+
+/* ---------- "At a glance" cards ---------- */
+.facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+}
+
+/* fixed number of columns, so the cards never leave one card alone in the last row */
+.facts-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.facts-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.fact {
+    padding: 1rem 1.1rem;
+    background: #ffffff;
+    border-top: 5px solid var(--accent);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(20, 54, 93, 0.1);
+}
+
+.fact-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--accent);
+}
+
+.fact-label {
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    color: #4b5563;
+}
+
+.fact-blue {
+    --accent: #1e63b6;
+}
+.fact-purple {
+    --accent: #7b2cbf;
+}
+.fact-orange {
+    --accent: #c76a0a;
+}
+.fact-green {
+    --accent: #2e7d32;
+}
+.fact-teal {
+    --accent: #00838f;
+}
+.fact-red {
+    --accent: #c62828;
+}
+
+/* ---------- Text sections ---------- */
+.block {
+    margin-bottom: 1rem;
+    padding: 1.1rem 1.4rem 1.2rem;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.block h2 {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.25rem;
+    color: #14365d;
+}
+
+.block h2::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 1.1em;
+    margin-right: 0.6rem;
+    vertical-align: -0.15em;
+    background: #1e63b6;
+    border-radius: 3px;
+}
+
+.block p {
+    margin: 0 0 0.8rem;
+    text-align: left;
+}
+
+.block ul {
+    margin: 0.2rem 0 0.9rem;
+    padding-left: 1.4rem;
+}
+
+.block li {
+    margin-bottom: 0.3rem;
+}
+
+/* highlighter effect for key phrases */
+strong {
+    font-weight: 700;
+    color: #14365d;
+    background: linear-gradient(transparent 58%, #fff0a6 58%);
+}
+
+/* ---------- Numbered steps (German text) ---------- */
+.step {
+    display: grid;
+    grid-template-columns: 2.3rem 1fr;
+    gap: 0.9rem;
+    margin: 1.1rem 0;
+}
+
+.step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: #1e63b6;
+    border-radius: 50%;
+}
+
+.step-body h3 {
+    margin: 0.2rem 0 0.35rem;
+    font-size: 1.05rem;
+    color: #14365d;
+}
+
+/* ---------- Button at the end ---------- */
+.cta {
+    display: flex;
+    justify-content: center;
+    padding: 1.5rem 0 3rem;
+}
+
+.cta-button {
+    padding: 0.35rem 2.5rem;
+    font-size: 1.1rem;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 800px) {
+    .header {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+
+    .actions {
+        flex-direction: row;
+    }
+
+    .content {
+        padding: 1rem 1rem 0;
+    }
+
+    .facts-3,
+    .facts-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
